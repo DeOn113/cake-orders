@@ -11,8 +11,8 @@ main{padding:16px 12px}.filterhead{margin:0}.filters{padding:10px 12px}.filter-t
 <div class="layout"><aside class="filters"><div class="filterhead"><button id="toggleFilters" class="filter-toggle" aria-expanded="false">Фильтры <span aria-hidden="true">▾</span></button><strong class="desktop-filter-title">Фильтры</strong><button id="reset">Сбросить</button></div><div class="filter-content">
 <input type="search" id="search" placeholder="Поиск по названию" aria-label="Поиск по названию">
 <fieldset><legend>Названия</legend><div class="quick"><button class="mini" id="allNames">Выбрать все</button><button class="mini" id="noNames">Убрать все</button></div><div id="names" class="name-list"></div></fieldset>
-<fieldset><legend>Диаметр</legend><div id="diameters"></div></fieldset>
-<fieldset><legend>Состав</legend><div id="composition"></div></fieldset><fieldset><legend>Количество коржей</legend><div id="layers"></div></fieldset><fieldset><legend>Размер из документа</legend><select id="size" aria-label="Размер из документа"><option value="all">Любой размер</option></select></fieldset>
+<fieldset><legend>Диаметр</legend><div class="quick"><button type="button" class="mini" id="all-diameters">Выбрать все</button><button type="button" class="mini" id="none-diameters">Убрать все</button></div><div id="diameters"></div></fieldset>
+<fieldset><legend>Состав</legend><div class="quick"><button type="button" class="mini" id="all-composition">Выбрать все</button><button type="button" class="mini" id="none-composition">Убрать все</button></div><div id="composition"></div></fieldset><fieldset><legend>Количество коржей</legend><div class="quick"><button type="button" class="mini" id="all-layers">Выбрать все</button><button type="button" class="mini" id="none-layers">Убрать все</button></div><div id="layers"></div></fieldset><fieldset><legend>Размер из документа</legend><select id="size" aria-label="Размер из документа"><option value="all">Любой размер</option></select></fieldset>
 <fieldset><legend>Вес</legend><select id="weight" aria-label="Вес"><option value="all">Любой вес</option></select></fieldset>
 <fieldset><legend>Время выдачи</legend><div class="sectiontitle"><span id="timeLabel">09:00 — 18:00</span></div><input id="from" type="range" min="9" max="18" value="9" aria-label="Время с"><input id="to" type="range" min="9" max="18" value="18" aria-label="Время до"></fieldset>
 <fieldset><legend>Количество в группе</legend><div class="sectiontitle"><span id="qtyLabel">От 1 шт.</span></div><input type="range" min="1" max="100" value="1" id="qty" aria-label="Минимальное количество"></fieldset>
@@ -71,8 +71,9 @@ $("body").addEventListener("click",e=>{const b=e.target.closest("[data-index]");
 for(const id of ["date","composition","names","diameters","layers","size","weight","search","qty","standard","custom","moved","sort","groupBy"])$(id).addEventListener("input",()=>{if(id!=="qty"&&id!=="sort"&&id!=="groupBy")open.clear();update()});
 $("from").addEventListener("input",()=>{if(+$("from").value>+$("to").value)$("to").value=$("from").value;open.clear();update()});
 $("to").addEventListener("input",()=>{if(+$("to").value<+$("from").value)$("from").value=$("to").value;open.clear();update()});
-function setNames(v){$("names").querySelectorAll("input").forEach(i=>i.checked=v);open.clear();update()}
-$("allNames").onclick=()=>setNames(true);$("noNames").onclick=()=>setNames(false);
+function setChecks(id,v){$(id).querySelectorAll("input[type=checkbox]").forEach(i=>i.checked=v);open.clear();update()}
+$("allNames").onclick=()=>setChecks("names",true);$("noNames").onclick=()=>setChecks("names",false);
+for(const id of ["diameters","composition","layers"]){$("all-"+id).onclick=()=>setChecks(id,true);$("none-"+id).onclick=()=>setChecks(id,false)}
 $("reset").onclick=()=>{document.querySelectorAll('input[type="checkbox"]').forEach(i=>i.checked=i.id!=="moved");$("search").value="";$("size").value=$("weight").value="all";$("from").value=9;$("to").value=18;$("qty").value=1;$("groupBy").value="full";$("sort").value="count-desc";open.clear();update()};
 $("productionView").onclick=()=>{$("groupBy").value="production";open.clear();update()};$("print").onclick=()=>window.print();$("toggleFilters").onclick=()=>{const f=document.querySelector(".filters");const expanded=f.classList.toggle("expanded");$("toggleFilters").setAttribute("aria-expanded",String(expanded));};update();
 </script></body></html>
